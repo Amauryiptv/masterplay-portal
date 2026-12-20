@@ -1,174 +1,58 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masterplay Player</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d09"><title>MASTERPLAY PLAYER</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d08;color:#fff;font-family:Arial}
-header{padding:15px;text-align:center;border-bottom:1px solid #526b27;font-size:22px;font-weight:bold}
-header span{color:#b5f51b}
-main{width:92%;max-width:1000px;margin:25px auto}
-.panel{background:#121b12;border:1px solid #40552e;border-radius:18px;padding:22px}
-.login{max-width:520px;margin:35px auto;text-align:center}
-.logo{width:125px;height:125px;border:4px solid #b5f51b;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;font-size:55px;color:#b5f51b}
-h1{font-size:28px}
-p{color:#aebba8}
-label{display:block;text-align:left;margin:18px 0 7px}
-input{width:100%;padding:15px;border-radius:9px;border:1px solid #506044;background:#202b20;color:white;font-size:15px}
-button{padding:13px 18px;border:0;border-radius:9px;background:#b5f51b;color:#10170a;font-weight:bold;cursor:pointer}
-.secondary{background:#293629;color:white;border:1px solid #53644b}
-.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.status{font-size:13px;color:#c5f85b;margin-top:12px}
-.hidden{display:none!important}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
-.tile{background:#192619;color:white;border:1px solid #526b27;padding:20px;text-align:left}
-.tile strong{display:block;margin-top:10px}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:12px}
-.box{background:#121b12;border:1px solid #34462d;border-radius:12px;padding:14px}
-.cat,.item{display:block;width:100%;margin:5px 0;text-align:left;background:#202b20;color:white}
-.cat.selected{background:#435c20;color:#d5ff6b}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:12px}
-.item{min-height:65px;border:1px solid #34462d}
-.item small{display:block;color:#aebba8;margin-top:5px}
-video{width:100%;background:#000;margin-top:12px;max-height:55vh}
-@media(max-width:600px){.layout{grid-template-columns:1fr}.tiles{gap:6px}.tile{padding:12px;font-size:13px}}
+:root{--bg:#080d09;--panel:#111a13;--panel2:#18241a;--line:#30452e;--green:#b8f52b;--muted:#9cac98;--white:#f4f8f1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263d1b 0,transparent 48%),var(--bg);color:var(--white);font:15px/1.45 Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}header{height:68px;padding:0 4%;display:flex;align-items:center;gap:12px;border-bottom:1px solid #293b29;background:#090f0bd9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brandmark{height:42px;width:42px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:22px}.brand{font-weight:900;letter-spacing:1.5px;font-size:19px}.brand span{color:var(--green)}.tag{margin-left:auto;color:var(--muted);font-size:11px;letter-spacing:1px}main{width:min(1220px,94%);margin:26px auto 60px}.screen{display:none}.screen.active{display:block}.connect-card{max-width:650px;margin:6vh auto;background:linear-gradient(145deg,#142017,#0f1711);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 80px #0008;text-align:center}.hero-logo{height:92px;width:92px;margin:0 auto 18px;border:3px solid var(--green);border-radius:27px;display:grid;place-items:center;color:var(--green);font-size:48px;box-shadow:0 0 35px #a8ed251c}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:bold}.connect-card h1{font-size:clamp(26px,5vw,38px);margin:8px 0}.sub{color:var(--muted);margin:0 auto 24px;max-width:440px}.field{text-align:left;margin:16px 0}.field label{display:block;color:#c9d5c5;font-size:12px;margin-bottom:7px}.field input,.search{width:100%;background:#080f0a;border:1px solid #3b5038;border-radius:11px;padding:15px;color:white;outline:none}.field input:focus,.search:focus{border-color:var(--green);box-shadow:0 0 0 3px #b8f52b18}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:14px 19px;background:var(--green);color:#10170b;font-weight:800}.btn.secondary{background:#243326;color:#edf5e9;border:1px solid #496044}.btn:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:3px}.actions .btn{flex:1}.status{min-height:20px;color:#c6f66a;font-size:12px;margin-top:14px;text-align:left;overflow-wrap:anywhere}.hint{color:#83927e;font-size:11px;margin-top:22px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 20px}.toolbar h1{font-size:clamp(23px,4vw,32px);margin:0}.toolbar p{margin:3px 0 0;color:var(--muted);font-size:12px}.toolbar .right{margin-left:auto;display:flex;gap:8px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.tile{border:1px solid var(--line);background:linear-gradient(145deg,#1a291b,#111a13);color:white;text-align:left;border-radius:15px;padding:17px;min-height:100px}.tile.active{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green),0 0 22px #b8f52b12}.tile .ico{font-size:25px}.tile b{display:block;margin-top:9px}.tile small{color:var(--muted)}.workspace{display:grid;grid-template-columns:255px minmax(0,1fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.panel h2{font-size:15px;margin:0 0 12px}.category-list{display:grid;gap:5px;max-height:58vh;overflow:auto}.category{border:0;background:transparent;color:#dbe5d7;text-align:left;border-radius:9px;padding:10px 11px}.category:hover,.category.selected{background:#2b4023;color:#d5ff79}.count{float:right;color:#9bad92}.content-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}.content-head h2{margin:0}.content-head .search{max-width:330px;margin-left:auto;padding:10px 12px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:58vh;overflow:auto;padding:2px}.media-card{position:relative;min-width:0;min-height:116px;border:1px solid #2a3b2a;border-radius:11px;background:#18241a;color:white;text-align:left;padding:0;overflow:hidden}.media-card img{width:100%;height:92px;object-fit:cover;background:#263426}.media-card .media-name{display:block;padding:9px;font-size:12px;font-weight:bold;overflow-wrap:anywhere}.media-card:hover{border-color:var(--green)}.empty{color:var(--muted);padding:25px;text-align:center;grid-column:1/-1}.player-panel{margin-top:14px}.player-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.player-head h2{margin:0}.player-head .now{color:var(--muted);font-size:12px;margin-left:auto}.video-wrap{background:#000;border-radius:12px;overflow:hidden;margin-top:12px;aspect-ratio:16/9;max-height:65vh}.video-wrap video{width:100%;height:100%;display:block;background:#000}.player-message{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}.foot{text-align:center;color:#65745f;font-size:10px;margin-top:28px}.small-link{background:none;border:0;color:var(--green);padding:8px}.hide{display:none!important}@media(max-width:720px){main{width:94%;margin-top:16px}.workspace{grid-template-columns:1fr}.category-list{display:flex;overflow:auto;max-height:none;padding-bottom:4px}.category{white-space:nowrap}.tiles{gap:7px}.tile{padding:12px;min-height:88px}.tile small{display:none}.content-head{flex-wrap:wrap}.content-head .search{order:2;max-width:none;width:100%;margin:0}.toolbar .right{width:100%;margin-left:0}.toolbar .right button{flex:1}.cards{max-height:none;grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}.connect-card{margin:3vh auto}.tag{display:none}}
 </style>
 </head>
 <body>
-<header>MASTER<span>PLAY</span> PLAYER</header>
+<header><div class="brandmark">▶</div><div class="brand">MASTER<span>PLAY</span></div><div class="tag">SEU ENTRETENIMENTO</div></header>
 <main>
-<section id="login" class="panel login">
-<div class="logo">▶</div>
-<h1>Bem-vindo ao Masterplay!</h1>
-<p>Cole o link da sua playlist e toque em conectar.</p>
-<label>Link da sua playlist M3U</label>
-<input id="url" placeholder="Cole aqui o link da playlist">
-<div class="actions">
-<button id="connect">CONECTAR</button>
-<button class="secondary" id="fileBtn">ESCOLHER ARQUIVO</button>
-<input id="file" type="file" accept=".m3u,.m3u8,.txt" hidden>
-</div>
-<div id="loginStatus" class="status"></div>
+<section id="loginScreen" class="screen active">
+ <div class="connect-card">
+  <div class="hero-logo">▶</div><div class="eyebrow">MASTERPLAY PLAYER</div>
+  <h1>Sua diversão começa aqui</h1><p class="sub">Conecte sua playlist e encontre canais, filmes e séries organizados automaticamente.</p>
+  <div class="field"><label for="playlistUrl">LINK DA PLAYLIST M3U / M3U8</label><input id="playlistUrl" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o endereço completo da playlist"></div>
+  <div class="actions"><button class="btn" id="connectBtn">CONECTAR PLAYLIST</button><button class="btn secondary" id="fileBtn">ABRIR ARQUIVO</button><input id="fileInput" class="hide" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl"></div>
+  <div id="loginStatus" class="status" role="status"></div>
+  <div class="hint">Compatível com playlists M3U autorizadas. O acesso depende das permissões e dos formatos oferecidos pelo servidor.</div>
+ </div>
 </section>
-
-<section id="app" class="hidden">
-<h1>Minha biblioteca</h1>
-<p id="info"></p>
-<div class="tiles">
-<button class="tile" data-kind="live">📺<strong>TV ao vivo</strong></button>
-<button class="tile" data-kind="movie">🎬<strong>Filmes</strong></button>
-<button class="tile" data-kind="series">📂<strong>Séries</strong></button>
-</div>
-<div class="layout">
-<div class="box"><h3>Categorias</h3><div id="cats"></div></div>
-<div class="box">
-<input id="search" placeholder="Buscar conteúdo...">
-<div id="items" class="items"></div>
-</div>
-</div>
-<div class="box" style="margin-top:12px">
-<h3 id="now">Reprodutor</h3>
-<video id="video" controls playsinline></video>
-<div id="playStatus" class="status"></div>
-</div>
-<button class="secondary" id="change" style="margin-top:12px">Trocar playlist</button>
+<section id="libraryScreen" class="screen">
+ <div class="toolbar"><div><h1>Minha biblioteca</h1><p id="playlistInfo">Playlist carregada</p></div><div class="right"><button class="btn secondary" id="reloadBtn">Atualizar lista</button><button class="btn secondary" id="changeBtn">Trocar playlist</button></div></div>
+ <div class="tiles">
+  <button class="tile active" data-kind="live"><span class="ico">📺</span><b>Canais ao vivo</b><small id="liveCount">0 canais</small></button>
+  <button class="tile" data-kind="movie"><span class="ico">🎬</span><b>Filmes</b><small id="movieCount">0 filmes</small></button>
+  <button class="tile" data-kind="series"><span class="ico">📚</span><b>Séries</b><small id="seriesCount">0 séries/episódios</small></button>
+ </div>
+ <div class="workspace">
+  <aside class="panel"><h2>PASTAS E CATEGORIAS</h2><div id="categoryList" class="category-list"></div></aside>
+  <section class="panel"><div class="content-head"><h2 id="sectionTitle">Canais</h2><input id="searchInput" class="search" type="search" placeholder="Buscar conteúdo..."></div><div id="mediaGrid" class="cards"></div></section>
+ </div>
+ <section class="panel player-panel"><div class="player-head"><h2>▶ Reprodutor</h2><div id="nowPlaying" class="now">Selecione um conteúdo para assistir</div></div><div class="video-wrap"><video id="video" controls playsinline preload="metadata"></video></div><div id="playerStatus" class="player-message">A reprodução depende do formato e das permissões do servidor.</div></section>
 </section>
+<div class="foot">MASTERPLAY PLAYER • REPRODUTOR DE PLAYLISTS</div>
 </main>
-
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let list=[],kind='live',group='*';
-
-function parse(text){
-let result=[],item=null;
-for(let line of text.replace(/^\uFEFF/,'').split(/\r?\n/)){
-line=line.trim();
-if(line.startsWith('#EXTINF')){
-let g=(line.match(/group-title="([^"]*)"/i)||[])[1]||'Outros';
-let name=line.includes(',')?line.slice(line.lastIndexOf(',')+1).trim():'Sem nome';
-item={name,group:g};
-}else if(line&&!line.startsWith('#')&&item){
-result.push({...item,url:line});
-item=null;
-}
-}
-return result;
-}
-
-function type(x){
-let s=(x.group+' '+x.name).toLowerCase();
-if(/series|série|temporada|episódio/.test(s))return'series';
-if(/movie|filme|cinema|vod/.test(s))return'movie';
-return'live';
-}
-
-function render(){
-let entries=list.filter(x=>type(x)===kind);
-let groups=['*',...new Set(entries.map(x=>x.group))];
-$('cats').innerHTML=groups.map(g=>
-`<button class="cat ${g===group?'selected':''}" data-group="${g.replace(/"/g,'&quot;')}">${g==='*'?'Todas':g}</button>`
-).join('');
-document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{
-group=b.dataset.group;render();
-});
-let q=$('search').value.toLowerCase();
-let shown=entries.filter(x=>(group==='*'||x.group===group)&&x.name.toLowerCase().includes(q));
-$('items').innerHTML=shown.map(x=>
-`<button class="item" data-index="${list.indexOf(x)}">${x.name.replace(/[&<>]/g,'')}<small>${x.group.replace(/[&<>]/g,'')}</small></button>`
-).join('')||'<p>Nenhum conteúdo encontrado.</p>';
-document.querySelectorAll('.item').forEach(b=>b.onclick=()=>play(list[+b.dataset.index]));
-}
-
-function play(x){
-$('now').textContent=x.name;
-$('video').src=x.url;
-$('video').load();
-$('video').play().catch(()=>$('playStatus').textContent='Formato não suportado ou acesso bloqueado pelo servidor.');
-}
-
-function enter(text,label){
-list=parse(text);
-if(!list.length){$('loginStatus').textContent='Não encontrei itens M3U válidos.';return;}
-$('login').classList.add('hidden');
-$('app').classList.remove('hidden');
-$('info').textContent=list.length+' itens carregados • '+label;
-kind='live';group='*';render();
-}
-
-async function connect(){
-let url=$('url').value.trim();
-if(!url){$('loginStatus').textContent='Cole o link da playlist.';return;}
-$('loginStatus').textContent='Conectando...';
-try{
-let response=await fetch(url);
-if(!response.ok)throw Error();
-let text=await response.text();
-if(!text.includes('#EXTINF'))throw Error();
-enter(text,'playlist online');
-}catch(e){
-$('loginStatus').textContent='Não foi possível carregar. Confira o link ou importe um arquivo M3U. O servidor pode bloquear o acesso pelo navegador.';
-}
-}
-
-$('connect').onclick=connect;
-$('fileBtn').onclick=()=>$('file').click();
-$('file').onchange=async e=>{
-let f=e.target.files[0];
-if(f)enter(await f.text(),f.name);
-};
-$('search').oninput=render;
-document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
-kind=b.dataset.kind;group='*';
-render();
-});
-$('change').onclick=()=>{
-$('video').pause();
-$('app').classList.add('hidden');
-$('login').classList.remove('hidden');
-};
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);let entries=[],activeKind='live',activeGroup='*',hls=null,tsPlayer=null,lastSource='';
+const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showStatus(msg){$('loginStatus').textContent=msg}
+function classify(e){const g=(e.group||'').toLowerCase(),n=(e.name||'').toLowerCase(),u=(e.url||'').toLowerCase(),t=(e.type||'').toLowerCase();if(/series|serie|série|tv show|temporada|epis[oó]dio/.test(g+' '+n+' '+t)||/\/series\//.test(u))return'series';if(/movie|filme|cinema|vod|longa/.test(g+' '+n+' '+t)||/\/movie\//.test(u)||/\.(mp4|mkv|avi)(\?|$)/.test(u))return'movie';return'live'}
+function parseM3U(raw){const lines=raw.replace(/^\uFEFF/,'').split(/\r?\n/);let out=[],pending=null;for(const original of lines){const line=original.trim();if(!line)continue;if(line.startsWith('#EXTINF')){const comma=line.indexOf(',');const meta=comma>=0?line.slice(0,comma):line;const name=comma>=0?line.slice(comma+1).trim():'Sem título';const attr=(key)=>{const re=new RegExp('(?:^|\\s)'+key+'="([^"]*)"','i');return(meta.match(re)||[])[1]||''};pending={name:name||attr('tvg-name')||'Sem título',group:attr('group-title')||'Outros',logo:attr('tvg-logo'),type:attr('tvg-type'),tvgId:attr('tvg-id')};}else if(line[0]!=='#'&&pending){if(/^https?:\/\//i.test(line)){out.push({...pending,url:line});}pending=null;}}return out}
+function countTypes(){const c={live:0,movie:0,series:0};entries.forEach(e=>c[classify(e)]++);$('liveCount').textContent=c.live+' canais';$('movieCount').textContent=c.movie+' filmes';$('seriesCount').textContent=c.series+' itens';}
+function openLibrary(raw,label){const parsed=parseM3U(raw);if(!parsed.length){showStatus('Não encontrei entradas M3U válidas. Verifique se o arquivo/link contém #EXTINF seguido dos endereços dos conteúdos.');return false;}entries=parsed;activeKind='live';activeGroup='*';$('searchInput').value='';$('loginScreen').classList.remove('active');$('libraryScreen').classList.add('active');$('playlistInfo').textContent=entries.length+' conteúdos • '+label;document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('active',b.dataset.kind===activeKind));countTypes();render();return true}
+function render(){const subset=entries.filter(e=>classify(e)===activeKind);const groups=['*',...new Set(subset.map(e=>e.group||'Outros'))];if(!groups.includes(activeGroup))activeGroup='*';$('categoryList').innerHTML=groups.map(g=>{const num=g==='*'?subset.length:subset.filter(e=>(e.group||'Outros')===g).length;return `<button class="category ${g===activeGroup?'selected':''}" data-group="${safe(g)}">${g==='*'?'Todas as categorias':safe(g)} <span class="count">${num}</span></button>`}).join('')||'<div class="empty">Nenhuma categoria encontrada.</div>';$('categoryList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{activeGroup=b.dataset.group;render()}));const q=$('searchInput').value.trim().toLocaleLowerCase('pt-BR');const shown=subset.filter(e=>(activeGroup==='*'||(e.group||'Outros')===activeGroup)&&e.name.toLocaleLowerCase('pt-BR').includes(q));$('sectionTitle').textContent=activeKind==='live'?'Canais':activeKind==='movie'?'Filmes':'Séries';$('mediaGrid').innerHTML=shown.map(e=>{const idx=entries.indexOf(e);const art=e.logo?`<img loading="lazy" src="${safe(e.logo)}" alt="" onerror="this.style.display='none'">`:`<div style="height:92px;display:grid;place-items:center;font-size:30px;color:#b8f52b">${activeKind==='live'?'📺':activeKind==='movie'?'🎬':'📚'}</div>`;return `<button class="media-card" data-index="${idx}">${art}<span class="media-name">${safe(e.name)}</span></button>`}).join('')||'<div class="empty">Nenhum conteúdo nesta pasta. Experimente outra categoria ou busca.</div>';$('mediaGrid').querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>play(entries[Number(b.dataset.index)])));}
+function stopPlayer(){try{$('video').pause();$('video').removeAttribute('src');$('video').load();if(hls){hls.destroy();hls=null}if(tsPlayer){tsPlayer.destroy();tsPlayer=null}}catch(e){} }
+function play(e){stopPlayer();lastSource=e.url;$('nowPlaying').textContent=e.name;$('playerStatus').textContent='Preparando reprodução…';const video=$('video');const url=e.url;const lower=url.toLowerCase();if(/\.m3u8([?#]|$)/.test(lower)){if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().catch(()=>playError())}else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>playError()));hls.on(Hls.Events.ERROR,(ev,data)=>{if(data.fatal)$('playerStatus').textContent='Falha no HLS: servidor indisponível, CORS ou formato incompatível.'})}else $('playerStatus').textContent='Este navegador/TV não oferece suporte HLS necessário.';return}if((/\.ts([?#]|$)/.test(lower)||/mpegts|output=ts/i.test(url))&&window.mpegts&&mpegts.isSupported()){try{tsPlayer=mpegts.createPlayer({type:'mpegts',isLive:true,url:url},{enableWorker:true,enableStashBuffer:false});tsPlayer.attachMediaElement(video);tsPlayer.load();tsPlayer.play().catch(()=>playError());$('playerStatus').textContent='Tentando reproduzir fluxo MPEG-TS…';return}catch(err){$('playerStatus').textContent='Não foi possível iniciar MPEG-TS neste navegador.';return}}video.src=url;video.load();video.play().then(()=>$('playerStatus').textContent='Reproduzindo.').catch(()=>playError())}
+function playError(){$('playerStatus').textContent='Não foi possível reproduzir. O formato pode não ser suportado, o servidor pode bloquear CORS ou exigir acesso autorizado.'}
+async function connect(){const url=$('playlistUrl').value.trim();if(!url){showStatus('Cole o link completo da playlist.');return}let parsed;try{parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error()}catch(e){showStatus('Endereço inválido. Use um link HTTP ou HTTPS completo.');return}if(location.protocol==='https:'&&parsed.protocol==='http:'){showStatus('Atenção: o link usa HTTP e o GitHub Pages usa HTTPS. O navegador pode bloquear esta conexão por conteúdo misto. Se o servidor oferecer HTTPS, use o endereço HTTPS.');return}$('connectBtn').disabled=true;$('connectBtn').textContent='CONECTANDO…';showStatus('Buscando playlist…');try{const response=await fetch(url,{method:'GET',mode:'cors',cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const text=await response.text();if(!text.trim().startsWith('#EXTM3U')&&!text.includes('#EXTINF'))throw Error('Resposta não parece ser uma playlist M3U');openLibrary(text,'playlist online')}catch(err){showStatus('Não foi possível ler a playlist no navegador. Causas comuns: CORS bloqueado pelo servidor, HTTP bloqueado em página HTTPS, link expirado ou autenticação necessária. Tente um link HTTPS com permissão de acesso pelo navegador ou importe o arquivo M3U.');}finally{$('connectBtn').disabled=false;$('connectBtn').textContent='CONECTAR PLAYLIST'}}
+$('connectBtn').addEventListener('click',connect);$('playlistUrl').addEventListener('keydown',e=>{if(e.key==='Enter')connect()});$('fileBtn').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const raw=await f.text();openLibrary(raw,f.name)}catch(err){showStatus('Não consegui ler este arquivo.')}e.target.value=''});$('searchInput').addEventListener('input',render);document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{activeKind=b.dataset.kind;activeGroup='*';document.querySelectorAll('.tile').forEach(x=>x.classList.toggle('active',x===b));render()}));$('changeBtn').addEventListener('click',()=>{stopPlayer();$('libraryScreen').classList.remove('active');$('loginScreen').classList.add('active');showStatus('Cole outro link ou importe um arquivo.');});$('reloadBtn').addEventListener('click',()=>{if($('playlistUrl').value.trim())connect();else $('playerStatus').textContent='Para atualizar, volte à tela inicial e informe novamente o link da playlist.'});
+})();
 </script>
-</body>
-</html>
+</body></html>
